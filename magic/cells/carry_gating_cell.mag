@@ -1,0 +1,110 @@
+magic
+tech scmos
+use nand2 I0
+timestamp 0
+transform 1 0 0 0 1 0
+box -6 0 50 100
+use nand2 I1
+timestamp 0
+transform 1 0 64 0 1 0
+box 58 0 114 100
+use nand2 I2
+timestamp 0
+transform 1 0 128 0 1 0
+box 122 0 178 100
+<< metal1 >>
+rect -6 0 178 10
+rect -6 90 178 100
+<< m345c >>
+rect 14 108 19 113
+rect 14 138 19 143
+rect 36 108 41 113
+rect 36 138 41 143
+<< metal3 >>
+rect 14 82 19 113
+rect 36 82 41 113
+rect 14 138 19 143
+rect 36 138 41 143
+<< metal5 >>
+rect 14 108 19 143
+rect 36 108 41 143
+<< metal4 >>
+rect 14 108 19 113
+rect 36 108 41 113
+rect 14 138 41 143
+<< m345c >>
+rect 78 108 83 113
+rect 78 150 83 155
+<< metal3 >>
+rect 78 82 83 113
+rect 78 150 83 155
+<< metal5 >>
+rect 78 108 83 155
+<< metal4 >>
+rect 78 108 83 113
+rect 78 150 83 155
+<< m345c >>
+rect 100 108 105 113
+rect 100 162 105 167
+rect 26 108 31 113
+rect 26 162 31 167
+<< metal3 >>
+rect 100 82 105 113
+rect 26 48 31 113
+rect 100 162 105 167
+rect 26 162 31 167
+<< metal5 >>
+rect 100 108 105 167
+rect 26 108 31 167
+<< metal4 >>
+rect 100 108 105 113
+rect 26 108 31 113
+rect 26 162 105 167
+<< m345c >>
+rect 142 108 147 113
+rect 142 174 147 179
+rect 164 108 169 113
+rect 164 174 169 179
+rect 90 108 95 113
+rect 90 174 95 179
+<< metal3 >>
+rect 142 82 147 113
+rect 164 82 169 113
+rect 90 48 95 113
+rect 142 174 147 179
+rect 164 174 169 179
+rect 90 174 95 179
+<< metal5 >>
+rect 142 108 147 179
+rect 164 108 169 179
+rect 90 108 95 179
+<< metal4 >>
+rect 142 108 147 113
+rect 164 108 169 113
+rect 90 108 95 113
+rect 90 174 169 179
+<< m345c >>
+rect 154 108 159 113
+rect 154 186 159 191
+<< metal3 >>
+rect 154 48 159 113
+rect 154 186 159 191
+<< metal5 >>
+rect 154 108 159 191
+<< metal4 >>
+rect 154 108 159 113
+rect 154 186 159 191
+<< labels >>
+rlabel metal4 28 164 28 164 3 mode_n
+rlabel metal4 92 176 92 176 3 carry_n
+rlabel metal3 80 84 80 84 3 cout_in
+port 1 w
+rlabel metal3 16 84 16 84 3 simd_mode
+port 2 w
+rlabel metal3 156 50 156 50 3 cin_out
+port 3 e
+rlabel metal1 18 95 18 95 1 vdd
+port 4 n
+rlabel metal1 18 5 18 5 5 gnd
+port 5 s
+<< end >>

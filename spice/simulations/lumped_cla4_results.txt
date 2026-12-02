@@ -1,0 +1,20 @@
+4-bit CLA schematic + hand-estimated lumped wire loads (pre-layout estimate, NOT extracted)
+Input vector: A=0xF, B=0; Cin toggles both directions.
+Output loads: 18/20/22/25 fF on S0..S3 and 24 fF on C4, plus 20λ/10λ inverter loads.
+Schematic DFF: tcq 128.6 ps, setup 130.9 ps, hold -5.4 ps (10 % push-out).
+
+Measured 50%-to-50% propagation delays:
+tp_s0_fall: 104.269 ps
+tp_s0_rise: 118.715 ps
+tp_s1_fall: 268.546 ps
+tp_s1_rise: 314.277 ps
+tp_s2_fall: 298.983 ps
+tp_s2_rise: 357.111 ps
+tp_s3_fall: 337.075 ps
+tp_s3_rise: 407.672 ps
+tp_cout_rise: 315.678 ps
+tp_cout_fall: 336.513 ps
+Worst transition: tp_s3_rise = 407.672 ps
+Tclk = tcq + tpd,max + tsetup + max(thold,0) = 667.2 ps -> fmax = 1.4989 GHz
+Average supply power over 10 Cin cycles at estimated fmax: 1.567171 mW
+PDP = Pavg * tpd,max = 6.388920e-13 J

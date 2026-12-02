@@ -1,0 +1,29 @@
+[*] GTKWave save file - Shruti Dhasmana 2022102081
+[dumpfile] "../tb_cla_4bit_top.vcd"
+[timestart] 0
+[size] 1500 650
+[pos] -1 -1
+[sst_width] 200
+[signals_width] 220
+[sst_expanded] 1
+[sst_vpaned_height] 150
+@200
+-Clock / reset
+@28
+tb_cla_4bit_top.clk
+@28
+tb_cla_4bit_top.rst_n
+@200
+-Inputs (captured at rising edge)
+@22
+tb_cla_4bit_top.a_in[3:0]
+@22
+tb_cla_4bit_top.b_in[3:0]
+@28
+tb_cla_4bit_top.cin_in
+@200
+-Registered outputs (1 cycle later)
+@22
+tb_cla_4bit_top.sum_out[3:0]
+@28
+tb_cla_4bit_top.cout_out

@@ -1,0 +1,27 @@
+[*] GTKWave save file - Shruti Dhasmana 2022102081
+[dumpfile] "../tb_cla_4bit.vcd"
+[timestart] 0
+[size] 1500 650
+[pos] -1 -1
+[sst_width] 200
+[signals_width] 220
+[sst_expanded] 1
+[sst_vpaned_height] 150
+@200
+-Inputs
+@22
+tb_cla_4bit.a[3:0]
+@22
+tb_cla_4bit.b[3:0]
+@28
+tb_cla_4bit.cin
+@200
+-CLA outputs
+@22
+tb_cla_4bit.sum[3:0]
+@28
+tb_cla_4bit.cout
+@200
+-Reference a+b+cin
+@22
+tb_cla_4bit.expected[4:0]

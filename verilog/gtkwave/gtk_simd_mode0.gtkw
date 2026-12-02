@@ -1,0 +1,37 @@
+[*] GTKWave save file - Shruti Dhasmana 2022102081
+[dumpfile] "../tb_simd_cla_8bit.vcd"
+[timestart] 0
+[size] 1500 650
+[pos] -1 -1
+[sst_width] 200
+[signals_width] 220
+[sst_expanded] 1
+[sst_vpaned_height] 150
+@200
+-Control
+@28
+tb_simd_cla_8bit.simd_mode
+@200
+-Inputs
+@22
+tb_simd_cla_8bit.a[7:0]
+@22
+tb_simd_cla_8bit.b[7:0]
+@28
+tb_simd_cla_8bit.cin
+@200
+-Outputs
+@22
+tb_simd_cla_8bit.sum[7:0]
+@28
+tb_simd_cla_8bit.cout_lo
+@28
+tb_simd_cla_8bit.cout_hi
+@200
+-Reference
+@22
+tb_simd_cla_8bit.exp_8bit[8:0]
+@22
+tb_simd_cla_8bit.exp_ch0[4:0]
+@22
+tb_simd_cla_8bit.exp_ch1[4:0]

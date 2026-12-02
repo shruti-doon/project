@@ -1,0 +1,34 @@
+Schematic vs post-layout, per block (identical NAND2 topology on both sides)
+Post-layout = fresh MAGIC extraction + wiring ground/coupling C (no wire R).
+Every block output drives a 20λ/10λ inverter; delays 50 % -> 50 %.
+
+Block                 Path                                          Schematic  Post-layout   Change
+nand2                 B -> OUT (A=1), input rise                       30.8ps       45.8ps   +48.5%
+nand2                 B -> OUT (A=1), input fall                       47.2ps       66.4ps   +40.6%
+carry_gating_cell     COUT_IN -> CIN_OUT (mode 0), input rise          75.7ps      110.1ps   +45.5%
+carry_gating_cell     COUT_IN -> CIN_OUT (mode 0), input fall          98.9ps      147.2ps   +48.8%
+carry_gating_cell     SIMD_MODE -> CIN_OUT (cout_in=1), input rise    154.1ps      231.5ps   +50.2%
+carry_gating_cell     SIMD_MODE -> CIN_OUT (cout_in=1), input fall    106.9ps      157.7ps   +47.6%
+pg_block              A0 -> P0 (B0=0), input rise                      71.3ps      116.0ps   +62.8%
+pg_block              A0 -> P0 (B0=0), input fall                      71.7ps      116.9ps   +63.1%
+pg_block              A1 -> G1 (B1=1), input rise                      75.6ps      121.8ps   +61.0%
+pg_block              A1 -> G1 (B1=1), input fall                      99.0ps      163.7ps   +65.4%
+carry_block           CIN -> C1 (P=1111,G=0), input rise               83.9ps      140.3ps   +67.2%
+carry_block           CIN -> C1 (P=1111,G=0), input fall               83.8ps      136.2ps   +62.5%
+carry_block           CIN -> C4 (P=1111,G=0), input rise               85.2ps      159.9ps   +87.6%
+carry_block           CIN -> C4 (P=1111,G=0), input fall               83.3ps      153.8ps   +84.6%
+sum_block             CIN -> S0 (P0=1), input rise                    139.6ps      218.7ps   +56.7%
+sum_block             CIN -> S0 (P0=1), input fall                    150.2ps      230.7ps   +53.6%
+sum_block             C3 -> S3 (P3=1), input rise                     139.6ps      232.6ps   +66.6%
+sum_block             C3 -> S3 (P3=1), input fall                     150.2ps      244.8ps   +62.9%
+cla_4bit_layout       C0 -> S3 (A=1111,B=0000), input rise            256.3ps      383.6ps   +49.6%
+cla_4bit_layout       C0 -> S3 (A=1111,B=0000), input fall            256.3ps      387.3ps   +51.1%
+cla_4bit_layout       C0 -> C4, input rise                             85.2ps      143.7ps   +68.5%
+cla_4bit_layout       C0 -> C4, input fall                             83.3ps      135.7ps   +62.9%
+simd_cla_8bit_layout  CIN0 -> S7 (mode 0, A=FF,B=00), input rise      484.2ps     1400.9ps  +189.3%
+simd_cla_8bit_layout  CIN0 -> S7 (mode 0, A=FF,B=00), input fall      533.9ps     1555.2ps  +191.3%
+simd_cla_8bit_layout  CIN0 -> COUT, input rise                        312.9ps      889.5ps  +184.3%
+simd_cla_8bit_layout  CIN0 -> COUT, input fall                        360.3ps     1031.5ps  +186.3%
+dff                   clock-to-Q (worst)                              128.6ps      199.3ps   +55.0%
+dff                   setup time (worst)                              130.9ps      179.4ps   +37.1%
+dff                   hold time (worst)                                -5.4ps      -21.2ps  -15.8ps

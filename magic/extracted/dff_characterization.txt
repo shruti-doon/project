@@ -1,0 +1,11 @@
+Post-layout DFF (MAGIC extracted, wiring C included, no wire R): setup/hold with 10 % clock-to-Q push-out criterion, 1 ps resolution
+Q drives a 20λ/10λ inverter; VDD = 1.8 V; 50 ps clock/data ramps.
+tcq (D=1, Q rises)          136.7 ps
+tcq (D=0, Q falls)          199.3 ps
+setup (D rising)            143.2 ps
+setup (D falling)           179.4 ps
+hold  (hold a 1)            -81.0 ps
+hold  (hold a 0)            -21.2 ps
+WORST tcq   =    199.3 ps
+WORST setup =    179.4 ps
+WORST hold  =    -21.2 ps

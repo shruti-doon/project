@@ -1,0 +1,22 @@
+SIMD 8-bit CLA post-layout comparison (Part II)
+Netlists: fresh MAGIC extraction + wiring ground and coupling capacitance; no wire resistance.
+Both layouts use NAND2 gates only (baseline 180, SIMD 183 incl. 3-NAND carry gate); 20λ/10λ inverter on all 8 sums and Cout.
+
+Delays (50 % to 50 %):
+  Path                              Baseline     SIMD mode0   SIMD mode1
+  Cin0 rise -> S7 (A=FF,B=00)        1246.1 ps    1400.9 ps   (isolated)
+  Cin0 rise -> Cout                   738.1 ps     889.5 ps   (isolated)
+  Cin0 rise -> S3                     561.7 ps     561.9 ps     561.9 ps
+  B4 rise -> S7 (A=FF,B=10,Cin=0)    1373.7 ps    1374.8 ps    1377.4 ps
+  Worst measured tpd                 1373.7 ps    1400.9 ps    1377.4 ps
+
+(a) Delay penalty, Cin0 -> S7, mode 0 vs baseline: 154.8 ps (12.42 %)
+
+Clock for power: Tclk = tcq + tpd,worst + tsetup + max(thold,0) = 199.3 ps + 1400.9 ps + 179.4 ps + 0.0 ps
+               = 1779.6 ps  ->  fmax = 0.5619 GHz (post-layout DFF values; slowest circuit sets a common clock)
+Stimulus: A=FF, B=00, Cin toggles once per cycle (identical for all three); average over 10 cycles.
+(b) Pavg: baseline 2.2446 mW; SIMD mode 0 2.3615 mW; SIMD mode 1 0.9351 mW
+    Power penalty, mode 0 vs baseline: 116.90 uW (5.21 %)
+(c) EDP = Pavg x tpd^2 (tpd = Cin0 -> S7; mode 1 uses its worst path):
+    baseline 3.4854e-21 J*s; SIMD mode 0 4.6346e-21 J*s (+32.97 %); SIMD mode 1 1.7740e-21 J*s
+MAGIC named coupling capacitors: baseline 1525; SIMD 1556.

@@ -1,0 +1,11 @@
+Schematic DFF (standard_cells.sp): setup/hold with 10 % clock-to-Q push-out criterion, 1 ps resolution
+Q drives a 20λ/10λ inverter; VDD = 1.8 V; 50 ps clock/data ramps.
+tcq (D=1, Q rises)           93.7 ps
+tcq (D=0, Q falls)          128.6 ps
+setup (D rising)            101.5 ps
+setup (D falling)           130.9 ps
+hold  (hold a 1)            -55.5 ps
+hold  (hold a 0)             -5.4 ps
+WORST tcq   =    128.6 ps
+WORST setup =    130.9 ps
+WORST hold  =     -5.4 ps

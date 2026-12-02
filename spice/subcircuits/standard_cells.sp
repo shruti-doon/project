@@ -1,0 +1,164 @@
+* ==============================================================================
+* Library: standard_cells.sp
+* Description: Transistor-level CMOS subcircuits in TSMC 180nm technology
+*              VDD = 1.8V, Length = 2*lambda = 0.18u (180nm)
+*              Standard sizing: Wn = 10*lambda = 0.90u, Wp = 20*lambda = 1.80u
+* ==============================================================================
+
+* ------------------------------------------------------------------------------
+* Inverter (Standard load / buffer)
+* Spec load requirement: Wp/Wn = 20lambda / 10lambda = 1.80u / 0.90u, L = 0.18u
+* ------------------------------------------------------------------------------
+.subckt inv in out vdd gnd
+M1 out in vdd vdd CMOSP W=1.80u L=0.18u
+M2 out in gnd gnd CMOSN W=0.90u L=0.18u
+.ends inv
+
+* ------------------------------------------------------------------------------
+* 2-Input NAND Gate
+* Series NMOS: Wn = 2 * 0.90u = 1.80u for matched pull-down resistance
+* Parallel PMOS: Wp = 1.80u
+* ------------------------------------------------------------------------------
+.subckt nand2 a b out vdd gnd
+M1 out a vdd vdd CMOSP W=1.80u L=0.18u
+M2 out b vdd vdd CMOSP W=1.80u L=0.18u
+M3 out a int gnd CMOSN W=1.80u L=0.18u
+M4 int b gnd gnd CMOSN W=1.80u L=0.18u
+.ends nand2
+
+* ------------------------------------------------------------------------------
+* 2-Input AND Gate (NAND2 + Inverter)
+* ------------------------------------------------------------------------------
+.subckt and2 a b out vdd gnd
+Xnand a b n_out vdd gnd nand2
+Xinv  n_out out vdd gnd inv
+.ends and2
+
+* ------------------------------------------------------------------------------
+* 2-Input NOR Gate
+* Series PMOS: Wp = 2 * 1.80u = 3.60u
+* Parallel NMOS: Wn = 0.90u
+* ------------------------------------------------------------------------------
+.subckt nor2 a b out vdd gnd
+M1 int a vdd vdd CMOSP W=3.60u L=0.18u
+M2 out b int vdd CMOSP W=3.60u L=0.18u
+M3 out a gnd gnd CMOSN W=0.90u L=0.18u
+M4 out b gnd gnd CMOSN W=0.90u L=0.18u
+.ends nor2
+
+* ------------------------------------------------------------------------------
+* 3-Input NAND Gate
+* Series NMOS (3): Wn = 3 * 0.90u = 2.70u
+* Parallel PMOS: Wp = 1.80u
+* ------------------------------------------------------------------------------
+.subckt nand3 a b c out vdd gnd
+M1 out a vdd vdd CMOSP W=1.80u L=0.18u
+M2 out b vdd vdd CMOSP W=1.80u L=0.18u
+M3 out c vdd vdd CMOSP W=1.80u L=0.18u
+M4 out a int1 gnd CMOSN W=2.70u L=0.18u
+M5 int1 b int2 gnd CMOSN W=2.70u L=0.18u
+M6 int2 c gnd  gnd CMOSN W=2.70u L=0.18u
+.ends nand3
+
+* ------------------------------------------------------------------------------
+* 3-Input AND Gate (NAND3 + Inverter)
+* ------------------------------------------------------------------------------
+.subckt and3 a b c out vdd gnd
+Xnand a b c n_out vdd gnd nand3
+Xinv  n_out out vdd gnd inv
+.ends and3
+
+* ------------------------------------------------------------------------------
+* 4-Input NAND Gate
+* Series NMOS (4): Wn = 4 * 0.90u = 3.60u
+* Parallel PMOS: Wp = 1.80u
+* ------------------------------------------------------------------------------
+.subckt nand4 a b c d out vdd gnd
+M1 out a vdd vdd CMOSP W=1.80u L=0.18u
+M2 out b vdd vdd CMOSP W=1.80u L=0.18u
+M3 out c vdd vdd CMOSP W=1.80u L=0.18u
+M4 out d vdd vdd CMOSP W=1.80u L=0.18u
+M5 out a int1 gnd CMOSN W=3.60u L=0.18u
+M6 int1 b int2 gnd CMOSN W=3.60u L=0.18u
+M7 int2 c int3 gnd CMOSN W=3.60u L=0.18u
+M8 int3 d gnd  gnd CMOSN W=3.60u L=0.18u
+.ends nand4
+
+* ------------------------------------------------------------------------------
+* 4-Input AND Gate (NAND4 + Inverter)
+* ------------------------------------------------------------------------------
+.subckt and4 a b c d out vdd gnd
+Xnand a b c d n_out vdd gnd nand4
+Xinv  n_out out vdd gnd inv
+.ends and4
+
+* ------------------------------------------------------------------------------
+* 5-Input NAND Gate
+* Series NMOS (5): Wn = 4.50u, Parallel PMOS: Wp = 1.80u
+* ------------------------------------------------------------------------------
+.subckt nand5 a b c d e out vdd gnd
+M1 out a vdd vdd CMOSP W=1.80u L=0.18u
+M2 out b vdd vdd CMOSP W=1.80u L=0.18u
+M3 out c vdd vdd CMOSP W=1.80u L=0.18u
+M4 out d vdd vdd CMOSP W=1.80u L=0.18u
+M5 out e vdd vdd CMOSP W=1.80u L=0.18u
+M6 out a int1 gnd CMOSN W=4.50u L=0.18u
+M7 int1 b int2 gnd CMOSN W=4.50u L=0.18u
+M8 int2 c int3 gnd CMOSN W=4.50u L=0.18u
+M9 int3 d int4 gnd CMOSN W=4.50u L=0.18u
+M10 int4 e gnd  gnd CMOSN W=4.50u L=0.18u
+.ends nand5
+
+* ------------------------------------------------------------------------------
+* 5-Input AND Gate (NAND5 + Inverter)
+* ------------------------------------------------------------------------------
+.subckt and5 a b c d e out vdd gnd
+Xnand a b c d e n_out vdd gnd nand5
+Xinv  n_out out vdd gnd inv
+.ends and5
+
+* ------------------------------------------------------------------------------
+* 2-Input XOR Gate: 12-transistor complementary static CMOS (full swing)
+* Input complements A_bar, B_bar are generated by internal inverters
+* ------------------------------------------------------------------------------
+.subckt xor2 a b out vdd gnd
+Xinva a abar vdd gnd inv
+Xinvb b bbar vdd gnd inv
+
+* Pull-up network: out = a*b_bar + a_bar*b
+* Branch 1: series a and bbar
+Mpu1 out a int_pu1 vdd CMOSP W=2.70u L=0.18u
+Mpu2 int_pu1 bbar vdd vdd CMOSP W=2.70u L=0.18u
+
+* Branch 2: series abar and b
+Mpu3 out abar int_pu2 vdd CMOSP W=2.70u L=0.18u
+Mpu4 int_pu2 b vdd vdd CMOSP W=2.70u L=0.18u
+
+* Pull-down network: series a, b OR series abar, bbar
+Mpd1 out a int_pd1 gnd CMOSN W=1.80u L=0.18u
+Mpd2 int_pd1 b gnd gnd CMOSN W=1.80u L=0.18u
+
+Mpd3 out abar int_pd2 gnd CMOSN W=1.80u L=0.18u
+Mpd4 int_pd2 bbar gnd gnd CMOSN W=1.80u L=0.18u
+.ends xor2
+
+* ------------------------------------------------------------------------------
+* Positive-edge master/slave DFF using complementary NAND latch equations.
+* This structure matches the NAND2-based MAGIC DFF layout.
+* ------------------------------------------------------------------------------
+.subckt dff clk d q qb vdd gnd
+Xclkb clk clk clkb vdd gnd nand2
+Xdb d d db vdd gnd nand2
+
+* Master latch is transparent when clk is low.
+Xms d clkb m_sbar vdd gnd nand2
+Xmr db clkb m_rbar vdd gnd nand2
+Xmq m_sbar m_qb m_q vdd gnd nand2
+Xmqb m_rbar m_q m_qb vdd gnd nand2
+
+* Slave latch is transparent when clk is high.
+Xss m_q clk s_sbar vdd gnd nand2
+Xsr m_qb clk s_rbar vdd gnd nand2
+Xq s_sbar qb q vdd gnd nand2
+Xqb s_rbar q qb vdd gnd nand2
+.ends dff

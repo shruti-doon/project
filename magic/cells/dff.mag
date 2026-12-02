@@ -1,0 +1,299 @@
+magic
+tech scmos
+use nand2 I0
+timestamp 0
+transform 1 0 0 0 1 0
+box -6 0 50 100
+use nand2 I1
+timestamp 0
+transform 1 0 64 0 1 0
+box 58 0 114 100
+use nand2 I2
+timestamp 0
+transform 1 0 128 0 1 0
+box 122 0 178 100
+use nand2 I3
+timestamp 0
+transform 1 0 192 0 1 0
+box 186 0 242 100
+use nand2 I4
+timestamp 0
+transform 1 0 256 0 1 0
+box 250 0 306 100
+use nand2 I5
+timestamp 0
+transform 1 0 320 0 1 0
+box 314 0 370 100
+use nand2 I6
+timestamp 0
+transform 1 0 384 0 1 0
+box 378 0 434 100
+use nand2 I7
+timestamp 0
+transform 1 0 448 0 1 0
+box 442 0 498 100
+use nand2 I8
+timestamp 0
+transform 1 0 512 0 1 0
+box 506 0 562 100
+use nand2 I9
+timestamp 0
+transform 1 0 576 0 1 0
+box 570 0 626 100
+<< metal1 >>
+rect -6 0 626 10
+rect -6 90 626 100
+<< m345c >>
+rect 14 108 19 113
+rect 14 138 19 143
+rect 36 108 41 113
+rect 36 138 41 143
+rect 420 108 425 113
+rect 420 138 425 143
+rect 484 108 489 113
+rect 484 138 489 143
+<< metal3 >>
+rect 14 82 19 113
+rect 14 138 19 143
+rect 36 82 41 113
+rect 36 138 41 143
+rect 420 82 425 113
+rect 420 138 425 143
+rect 484 82 489 113
+rect 484 138 489 143
+<< metal5 >>
+rect 14 108 19 143
+rect 36 108 41 143
+rect 420 108 425 143
+rect 484 108 489 143
+<< metal4 >>
+rect 14 108 19 113
+rect 36 108 41 113
+rect 420 108 425 113
+rect 484 108 489 113
+rect 14 138 489 143
+<< m345c >>
+rect 78 108 83 113
+rect 78 150 83 155
+rect 100 108 105 113
+rect 100 150 105 155
+rect 142 108 147 113
+rect 142 150 147 155
+<< metal3 >>
+rect 78 82 83 113
+rect 78 150 83 155
+rect 100 82 105 113
+rect 100 150 105 155
+rect 142 82 147 113
+rect 142 150 147 155
+<< metal5 >>
+rect 78 108 83 155
+rect 100 108 105 155
+rect 142 108 147 155
+<< metal4 >>
+rect 78 108 83 113
+rect 100 108 105 113
+rect 142 108 147 113
+rect 78 150 147 155
+<< m345c >>
+rect 164 108 169 113
+rect 164 162 169 167
+rect 228 108 233 113
+rect 228 162 233 167
+rect 26 108 31 113
+rect 26 162 31 167
+<< metal3 >>
+rect 164 82 169 113
+rect 164 162 169 167
+rect 228 82 233 113
+rect 228 162 233 167
+rect 26 48 31 113
+rect 26 162 31 167
+<< metal5 >>
+rect 164 108 169 167
+rect 228 108 233 167
+rect 26 108 31 167
+<< metal4 >>
+rect 164 108 169 113
+rect 228 108 233 113
+rect 26 108 31 113
+rect 26 162 233 167
+<< m345c >>
+rect 206 108 211 113
+rect 206 174 211 179
+rect 90 108 95 113
+rect 90 174 95 179
+<< metal3 >>
+rect 206 82 211 113
+rect 206 174 211 179
+rect 90 48 95 113
+rect 90 174 95 179
+<< metal5 >>
+rect 206 108 211 179
+rect 90 108 95 179
+<< metal4 >>
+rect 206 108 211 113
+rect 90 108 95 113
+rect 90 174 211 179
+<< m345c >>
+rect 270 108 275 113
+rect 270 186 275 191
+rect 154 108 159 113
+rect 154 186 159 191
+<< metal3 >>
+rect 270 82 275 113
+rect 270 186 275 191
+rect 154 48 159 113
+rect 154 186 159 191
+<< metal5 >>
+rect 270 108 275 191
+rect 154 108 159 191
+<< metal4 >>
+rect 270 108 275 113
+rect 154 108 159 113
+rect 154 186 275 191
+<< m345c >>
+rect 292 108 297 113
+rect 292 198 297 203
+rect 462 108 467 113
+rect 462 198 467 203
+rect 346 108 351 113
+rect 346 198 351 203
+<< metal3 >>
+rect 292 82 297 113
+rect 292 198 297 203
+rect 462 82 467 113
+rect 462 198 467 203
+rect 346 48 351 113
+rect 346 198 351 203
+<< metal5 >>
+rect 292 108 297 203
+rect 462 108 467 203
+rect 346 108 351 203
+<< metal4 >>
+rect 292 108 297 113
+rect 462 108 467 113
+rect 346 108 351 113
+rect 292 198 467 203
+<< m345c >>
+rect 334 108 339 113
+rect 334 210 339 215
+rect 218 108 223 113
+rect 218 210 223 215
+<< metal3 >>
+rect 334 82 339 113
+rect 334 210 339 215
+rect 218 48 223 113
+rect 218 210 223 215
+<< metal5 >>
+rect 334 108 339 215
+rect 218 108 223 215
+<< metal4 >>
+rect 334 108 339 113
+rect 218 108 223 113
+rect 218 210 339 215
+<< m345c >>
+rect 356 108 361 113
+rect 356 222 361 227
+rect 398 108 403 113
+rect 398 222 403 227
+rect 282 108 287 113
+rect 282 222 287 227
+<< metal3 >>
+rect 356 82 361 113
+rect 356 222 361 227
+rect 398 82 403 113
+rect 398 222 403 227
+rect 282 48 287 113
+rect 282 222 287 227
+<< metal5 >>
+rect 356 108 361 227
+rect 398 108 403 227
+rect 282 108 287 227
+<< metal4 >>
+rect 356 108 361 113
+rect 398 108 403 113
+rect 282 108 287 113
+rect 282 222 403 227
+<< m345c >>
+rect 526 108 531 113
+rect 526 234 531 239
+rect 410 108 415 113
+rect 410 234 415 239
+<< metal3 >>
+rect 526 82 531 113
+rect 526 234 531 239
+rect 410 48 415 113
+rect 410 234 415 239
+<< metal5 >>
+rect 526 108 531 239
+rect 410 108 415 239
+<< metal4 >>
+rect 526 108 531 113
+rect 410 108 415 113
+rect 410 234 531 239
+<< m345c >>
+rect 548 108 553 113
+rect 548 246 553 251
+rect 602 108 607 113
+rect 602 246 607 251
+<< metal3 >>
+rect 548 82 553 113
+rect 548 246 553 251
+rect 602 48 607 113
+rect 602 246 607 251
+<< metal5 >>
+rect 548 108 553 251
+rect 602 108 607 251
+<< metal4 >>
+rect 548 108 553 113
+rect 602 108 607 113
+rect 548 246 607 251
+<< m345c >>
+rect 590 108 595 113
+rect 590 258 595 263
+rect 474 108 479 113
+rect 474 258 479 263
+<< metal3 >>
+rect 590 82 595 113
+rect 590 258 595 263
+rect 474 48 479 113
+rect 474 258 479 263
+<< metal5 >>
+rect 590 108 595 263
+rect 474 108 479 263
+<< metal4 >>
+rect 590 108 595 113
+rect 474 108 479 113
+rect 474 258 595 263
+<< m345c >>
+rect 612 108 617 113
+rect 612 270 617 275
+rect 538 108 543 113
+rect 538 270 543 275
+<< metal3 >>
+rect 612 82 617 113
+rect 612 270 617 275
+rect 538 48 543 113
+rect 538 270 543 275
+<< metal5 >>
+rect 612 108 617 275
+rect 538 108 543 275
+<< metal4 >>
+rect 612 108 617 113
+rect 538 108 543 113
+rect 538 270 617 275
+<< labels >>
+rlabel metal3 16 84 16 84 3 clk
+port 1 w
+rlabel metal3 80 84 80 84 3 d
+port 2 w
+rlabel metal3 540 50 540 50 3 q
+port 3 e
+rlabel metal3 604 50 604 50 3 qb
+port 4 e
+rlabel metal1 18 95 18 95 1 vdd
+port 5 n
+rlabel metal1 18 5 18 5 5 gnd
+port 6 s
+<< end >>
