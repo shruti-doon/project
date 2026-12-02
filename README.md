@@ -1,15 +1,4 @@
-# VLSI Design Course Project: 4-bit CLA and SIMD-Reconfigurable 8-bit Adder
 
-Shruti Dhasmana (2022102081), VLSI Design, Monsoon 2026, IIIT Hyderabad.
-
-A 4-bit carry look-ahead adder (CLA) registered between D flip-flops, and an
-8-bit adder built from two of these CLAs. It can run as one 8-bit adder
-(`simd_mode = 0`) or as two independent 4-bit adders (`simd_mode = 1`), using a
-carry-gating cell between the blocks. The design goes from RTL through
-transistor-level SPICE and MAGIC layout to an FPGA implementation.
-
-The full report is [`final_report/2022102081.pdf`](final_report/2022102081.pdf)
-(LaTeX source in `final_report/`).
 
 ## Tools
 - Icarus Verilog + GTKWave (RTL)
@@ -64,13 +53,3 @@ coupling) via `magic/add_extracted_caps.py`. Wire resistance is not modelled.
 netlists, and exhaustive logic for all active layouts (netgen is not required).
 Every layout in `magic/cells/` is reproduced byte-for-byte by its `build_*.py`
 generator.
-
-### FPGA
-```bash
-cd fpga
-source <vivado-install>/settings64.sh
-vivado -mode batch -source build.tcl   -tclargs cla4   # or simd
-vivado -mode batch -source program.tcl -tclargs cla4   # board connected over PROG UART
-```
-`fpga/LAB_CHECKLIST.md` lists the switch settings, LED meanings and
-oscilloscope hookup (PMOD A) for each test.
