@@ -30,5 +30,3 @@ final_report/*.out
 final_report/*.toc
 final_report/build.log
 
-# Course handout (instructor material, not part of this work)
-Course_project_vlsid2026_Due1Dec2026.pdf
